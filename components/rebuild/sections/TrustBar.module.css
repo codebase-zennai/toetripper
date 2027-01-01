@@ -1,0 +1,27 @@
+.section {
+  padding-block: 32px;
+  border-block: 1px solid var(--color-tt-border);
+  background: var(--color-tt-bg);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+.value {
+  color: var(--color-tt-primary);
+}
+
+@media (max-width: 809.98px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 16px;
+  }
+}

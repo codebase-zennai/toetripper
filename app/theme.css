@@ -1,0 +1,363 @@
+/* =========================================================================
+   Toe Tripper — Design system tokens & base primitive utilities
+   Extracted from Toe Tripper Brand Kit & Framer layout tokens.
+   Primary: #193B9D (Navy Blue) | Accent: #F4A300 (Gold/Amber) | Dark: #0B1736
+   ========================================================================= */
+
+@theme {
+  /* ---- Toe Tripper Brand Colors ---- */
+  --color-tt-primary: #193B9D;          /* Toe Tripper Royal Navy */
+  --color-tt-primary-hover: #142e7d;
+  --color-tt-accent-gold: #F4A300;      /* Toe Tripper Golden Amber */
+  --color-tt-accent-warm: #e09000;
+
+  --color-tt-bg: #eef2f8;               /* light cool gray page bg */
+  --color-tt-surface: #f8f9fa;          /* off-white clean surface */
+  --color-tt-surface-2: #f3f5f9;
+  --color-tt-surface-3: #e8ecf4;
+
+  --color-tt-dark-navy: #0B1736;        /* deep navy dark surface */
+  --color-tt-text: #1c1c1a;             /* primary text */
+  --color-tt-text-strong: #0B1736;      /* heading text */
+  --color-tt-text-muted: #5a6474;
+  --color-tt-text-on-dark: #f8f9fa;
+  --color-tt-footer-muted: #a0aec0;
+  --color-tt-border: #e2e8f0;
+
+  /* ---- Radius ---- */
+  --radius-tt-sm: 4px;
+  --radius-tt: 8px;
+  --radius-tt-lg: 16px;
+
+  /* ---- Shadows ---- */
+  --shadow-tt-card:
+    0px 1px 2px -1px rgba(15, 23, 42, 0.1),
+    0px 4px 6px -2px rgba(15, 23, 42, 0.05),
+    0px 12px 24px -4px rgba(25, 59, 157, 0.12);
+}
+
+:root {
+  --tt-font-display: var(--font-display, "Cabinet Grotesk", system-ui, sans-serif);
+  --tt-font-body: var(--font-body, Inter, system-ui, sans-serif);
+  --tt-container: 1330px;
+}
+
+/* Base primitive resets and typography */
+.tt-root {
+  font-family: var(--tt-font-body);
+  color: var(--color-tt-text);
+  background: var(--color-tt-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tt-container {
+  width: 100%;
+  max-width: var(--tt-container);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+@media (max-width: 809.98px) {
+  .tt-container { padding-inline: 16px; }
+}
+
+.tt-section {
+  padding-block: 64px;
+}
+@media (max-width: 809.98px) {
+  .tt-section { padding-block: 48px; }
+}
+
+/* Typography */
+.tt-display,
+.tt-h1,
+.tt-h2,
+.tt-h3,
+.tt-h4,
+.tt-eyebrow {
+  font-family: var(--tt-font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.1em;
+  font-weight: 500;
+  margin: 0;
+  color: var(--color-tt-text-strong);
+}
+.tt-display { font-size: clamp(2.5rem, 6vw, 6rem); line-height: 1.02em; }
+.tt-h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.tt-h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1em; }
+.tt-h3 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2em; }
+.tt-h4 {
+  font-family: var(--tt-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.3em;
+  letter-spacing: 0;
+}
+
+.tt-eyebrow {
+  font-family: var(--tt-font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-tt-text-muted);
+}
+
+.tt-body {
+  font-family: var(--tt-font-body);
+  font-size: 1rem;
+  line-height: 1.5em;
+  color: var(--color-tt-text);
+  margin: 0;
+}
+
+/* Buttons */
+.tt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--tt-font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 12px 22px;
+  border-radius: var(--radius-tt);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.tt-btn-primary {
+  background: var(--color-tt-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(25, 59, 157, 0.25);
+}
+.tt-btn-primary:hover {
+  background: var(--color-tt-primary-hover);
+  box-shadow: 0 6px 20px rgba(25, 59, 157, 0.35);
+}
+.tt-btn-gold {
+  background: var(--color-tt-accent-gold);
+  color: #0B1736;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(244, 163, 0, 0.3);
+}
+.tt-btn-gold:hover {
+  background: #e09400;
+  transform: translateY(-1px);
+}
+.tt-btn-light {
+  background: var(--color-tt-surface);
+  color: var(--color-tt-text);
+  border-color: var(--color-tt-border);
+}
+.tt-btn-light:hover { background: var(--color-tt-bg); }
+
+/* Badge / Pill */
+.tt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 115px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #193B9D;
+  background: #eef3ff;
+  border: 1px solid #d0deff;
+}
+
+/* Card */
+.tt-card {
+  background: var(--color-tt-surface);
+  border-radius: var(--radius-tt-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-tt-card);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* =========================================================================
+   Webflow Hero Section Classes (from toetripper-dev)
+   ========================================================================= */
+.space-page-top {
+  min-height: clamp(3rem, 6vw, 5.5rem);
+}
+.space-4rem {
+  min-height: clamp(2rem, 4.4vw, 4rem);
+}
+.space-7rem {
+  min-height: clamp(3rem, 7.8vw, 7rem);
+}
+.space-0-5rem {
+  min-height: 0.5rem;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+  gap: 0.8rem;
+}
+
+.subheading-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+}
+.icon-wrapper.background-primary {
+  background-color: #193B9D;
+}
+
+.small-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.hero-title {
+  text-transform: uppercase;
+  font-size: clamp(2.75rem, 7.8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin: 0;
+  text-align: center;
+}
+
+.button-with-circle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 9999px;
+  padding: 0.35rem 0.45rem 0.35rem 1.65rem;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button-with-circle-icon:hover {
+  background-color: #193B9D;
+  border-color: #193B9D;
+  color: #ffffff;
+}
+
+.button-text {
+  margin: 0;
+  white-space: nowrap;
+}
+.button-text-absolute {
+  display: none;
+}
+
+.button-arrow-wrapper {
+  background-color: #F4A300;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.button-arrow-wrapper .arrow {
+  width: 14px;
+  height: 14px;
+}
+
+.services-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+.services-container.rounded-corners {
+  border-top-left-radius: clamp(24px, 6.67vw, 64px);
+  border-top-right-radius: clamp(24px, 6.67vw, 64px);
+}
+
+.services-video {
+  width: 100%;
+  max-height: 520px;
+  overflow: hidden;
+}
+
+.padding-4-5rem {
+  padding-left: clamp(1.25rem, 4.5vw, 4.5rem);
+  padding-right: clamp(1.25rem, 4.5vw, 4.5rem);
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.padding-9rem {
+  padding-left: clamp(1.5rem, 6vw, 9rem);
+  padding-right: clamp(1.5rem, 6vw, 9rem);
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* =========================================================================
+   Navbar Typography & Consistency Overrides
+   ========================================================================= */
+.tt-nav-link {
+  font-family: inherit !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  margin: 0 !important;
+  padding: 0.5rem 0 !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.tt-dropdown-item {
+  font-family: inherit !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+}
+
